@@ -1,0 +1,25 @@
+# =====================================================================
+#  Configuración de Netlify
+#  No hay "build": es un sitio estático, se publica la carpeta tal cual.
+# =====================================================================
+[build]
+  publish = "."
+
+# La carpeta supabase/ solo contiene los scripts SQL: no se publica.
+[[redirects]]
+  from = "/supabase/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# Cabeceras de seguridad para todas las páginas.
+# Content-Security-Policy: el navegador solo carga código, estilos y
+# fuentes de los orígenes listados y solo se conecta a Supabase.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

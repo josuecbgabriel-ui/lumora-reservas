@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis reservas · Lumora</title>
+  <meta name="theme-color" content="#22201d">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/pages/mis-reservas.js"></script>
+</head>
+<body>
+  <main class="seccion seccion--compacta">
+    <div class="contenedor">
+      <div class="encabezado-seccion mt-2 fila-entre">
+        <div>
+          <span class="antetitulo">Tu cuenta</span>
+          <h2 class="mb-0">Mis reservas</h2>
+        </div>
+        <a href="index.html#catalogo" class="boton boton--primario boton--chico">Nueva reserva</a>
+      </div>
+      <div id="resumen-limite" class="mb-0"></div>
+      <h3 class="mt-3">Activas</h3>
+      <div class="rejilla rejilla--2" id="reservas-activas"><div class="esqueleto"></div></div>
+      <h3 class="mt-3">Historial</h3>
+      <div class="rejilla rejilla--2" id="reservas-historial"></div>
+    </div>
+  </main>
+</body>
+</html>

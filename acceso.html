@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar · Lumora</title>
+  <meta name="theme-color" content="#22201d">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/pages/acceso.js"></script>
+</head>
+<body>
+  <main class="seccion">
+    <div class="contenedor">
+      <div class="panel-centrado">
+        <div class="texto-centro">
+          <span class="antetitulo">Tu cuenta Lumora</span>
+          <h2 id="titulo-acceso">Ingresa para reservar</h2>
+          <p class="texto-suave">Solo te pedimos lo necesario para coordinar la entrega.</p>
+        </div>
+
+        <div class="tarjeta tarjeta--blanca mt-3">
+          <div class="pestanas" role="tablist" aria-label="Ingresar o crear cuenta">
+            <button type="button" class="pestana" role="tab" id="tab-ingresar" aria-controls="form-ingresar" aria-selected="true">Ingresar</button>
+            <button type="button" class="pestana" role="tab" id="tab-registro" aria-controls="form-registro" aria-selected="false">Crear cuenta</button>
+          </div>
+
+          <div id="mensaje-acceso" class="oculto"></div>
+
+          <!-- INGRESAR -->
+          <form id="form-ingresar" class="formulario" role="tabpanel" aria-labelledby="tab-ingresar" novalidate>
+            <div class="campo">
+              <label for="ing-correo">Correo</label>
+              <input class="entrada" id="ing-correo" name="correo" type="email" autocomplete="email" inputmode="email" required>
+              <p class="campo__error"></p>
+            </div>
+            <div class="campo">
+              <label for="ing-password">Contraseña</label>
+              <input class="entrada" id="ing-password" name="password" type="password" autocomplete="current-password" required>
+              <p class="campo__error"></p>
+            </div>
+            <button type="submit" class="boton boton--primario boton--bloque">Ingresar</button>
+          </form>
+
+          <!-- CREAR CUENTA -->
+          <form id="form-registro" class="formulario oculto" role="tabpanel" aria-labelledby="tab-registro" novalidate>
+            <div class="campo">
+              <label for="reg-nombre">Nombre y apellido</label>
+              <input class="entrada" id="reg-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required>
+              <p class="campo__error"></p>
+            </div>
+            <div class="campo">
+              <label for="reg-correo">Correo</label>
+              <input class="entrada" id="reg-correo" name="correo" type="email" autocomplete="email" inputmode="email" required>
+              <p class="campo__error"></p>
+            </div>
+            <div class="campo">
+              <label for="reg-telefono">Celular</label>
+              <input class="entrada" id="reg-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="numeric" placeholder="0991234567" maxlength="12" required>
+              <p class="campo__ayuda">Lo usamos solo para coordinar tu entrega.</p>
+              <p class="campo__error"></p>
+            </div>
+            <div class="campo">
+              <label for="reg-password">Contraseña</label>
+              <input class="entrada" id="reg-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+              <p class="campo__ayuda">Mínimo 8 caracteres.</p>
+              <p class="campo__error"></p>
+            </div>
+            <div class="campo">
+              <label for="reg-confirmacion">Repite la contraseña</label>
+              <input class="entrada" id="reg-confirmacion" name="confirmacion" type="password" autocomplete="new-password" required>
+              <p class="campo__error"></p>
+            </div>
+            <button type="submit" class="boton boton--primario boton--bloque">Crear cuenta</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

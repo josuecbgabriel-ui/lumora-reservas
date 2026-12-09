@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumora · Reserva tu esponja de luffa en la ESPE</title>
+  <meta name="description" content="Reserva esponjas vegetales de luffa Lumora (líneas Body y Home) y recógelas en un punto de la ESPE. Pagas en persona.">
+  <meta name="theme-color" content="#22201d">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/pages/inicio.js"></script>
+</head>
+<body>
+  <main>
+    <!-- PORTADA -->
+    <section class="portada">
+      <div class="contenedor portada__rejilla">
+        <div>
+          <span class="antetitulo">Esponjas vegetales · Campus ESPE</span>
+          <h1>Lumora</h1>
+          <div class="portada__raya"></div>
+          <p class="portada__lema">Aparta tu esponja de luffa desde el celular y recógela en el campus. Pagas en persona, sin complicaciones.</p>
+          <div class="portada__acciones">
+            <a href="#catalogo" class="boton boton--claro">Ver catálogo</a>
+            <a href="#como-funciona" class="boton boton--borde portada__secundario">¿Cómo funciona?</a>
+          </div>
+          <div class="portada__datos" id="portada-datos"></div>
+        </div>
+        <img class="portada__ilustracion" src="img/portada.svg" alt="Dos esponjas de luffa Lumora" width="800" height="600">
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="seccion" id="como-funciona">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <span class="antetitulo">01 · Cómo funciona</span>
+          <h2>Reservar toma un minuto</h2>
+        </div>
+        <div class="rejilla rejilla--4">
+          <div class="tarjeta paso"><span class="paso__numero">PASO 01</span><h3>Elige tu esponja</h3><p>Body para el cuidado personal o Home para la cocina, en tamaño pequeño o estándar.</p></div>
+          <div class="tarjeta paso"><span class="paso__numero">PASO 02</span><h3>Aparta punto y hora</h3><p>Escoge dónde y cuándo nos vemos en la ESPE: hoy o los próximos dos días hábiles.</p></div>
+          <div class="tarjeta paso"><span class="paso__numero">PASO 03</span><h3>Coordina por WhatsApp</h3><p>Con un toque nos envías los datos de tu reserva y confirmamos la entrega.</p></div>
+          <div class="tarjeta paso"><span class="paso__numero">PASO 04</span><h3>Paga y recibe</h3><p>Pagas en persona al recibir tu esponja. Sin tarjetas ni pasarelas de pago.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="seccion seccion--compacta" id="catalogo">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <span class="antetitulo">02 · Catálogo</span>
+          <h2>Esponjas de luffa</h2>
+          <p>Fibra 100 % vegetal, como alternativa a las esponjas sintéticas. El stock se actualiza en tiempo real.</p>
+        </div>
+        <div class="filtros" role="group" aria-label="Filtrar por línea">
+          <button type="button" class="chip" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button type="button" class="chip" data-filtro="Body" aria-pressed="false">Línea Body</button>
+          <button type="button" class="chip" data-filtro="Home" aria-pressed="false">Línea Home</button>
+        </div>
+        <div class="rejilla rejilla--4" id="lista-productos" aria-live="polite">
+          <div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUNTOS DE ENCUENTRO -->
+    <section class="seccion seccion--oscura" id="puntos">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <span class="antetitulo">03 · Puntos de entrega</span>
+          <h2>Nos vemos en el campus</h2>
+          <p class="texto-suave">Elige el punto más cómodo al hacer tu reserva. Atendemos de lunes a viernes, de 9:00 a 17:00.</p>
+        </div>
+        <div class="rejilla rejilla--4" id="lista-puntos"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

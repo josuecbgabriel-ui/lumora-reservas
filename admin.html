@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del vendedor · Lumora</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#22201d">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/pages/admin.js"></script>
+</head>
+<body>
+  <main class="seccion seccion--compacta">
+    <div class="contenedor">
+      <div class="encabezado-seccion mt-2 fila-entre">
+        <div>
+          <span class="antetitulo">Administración</span>
+          <h2 class="mb-0">Panel del vendedor</h2>
+        </div>
+        <button type="button" class="boton boton--borde boton--chico" id="boton-actualizar">Actualizar</button>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <div class="pestanas" role="tablist" aria-label="Secciones del panel">
+        <button type="button" class="pestana" role="tab" aria-selected="true" data-tab="reservas">Reservas</button>
+        <button type="button" class="pestana" role="tab" aria-selected="false" data-tab="inventario">Inventario</button>
+        <button type="button" class="pestana" role="tab" aria-selected="false" data-tab="puntos">Puntos</button>
+      </div>
+
+      <!-- RESERVAS -->
+      <section data-panel="reservas" role="tabpanel">
+        <div class="barra-herramientas">
+          <div class="filtros mb-0" role="group" aria-label="Filtrar por estado">
+            <button type="button" class="chip" data-estado="reservada" aria-pressed="true">Pendientes</button>
+            <button type="button" class="chip" data-estado="vendida" aria-pressed="false">Vendidas</button>
+            <button type="button" class="chip" data-estado="cancelada,expirada" aria-pressed="false">Canceladas / expiradas</button>
+            <button type="button" class="chip" data-estado="todas" aria-pressed="false">Todas</button>
+          </div>
+          <label class="visualmente-oculto" for="buscar">Buscar cliente</label>
+          <input class="entrada entrada--chica" id="buscar" type="search" placeholder="Buscar cliente o #reserva">
+        </div>
+        <div class="tabla-envoltura">
+          <table class="tabla">
+            <thead>
+              <tr><th>#</th><th>Cliente</th><th>Producto</th><th>Punto y cita</th><th>Total</th><th>Estado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tabla-reservas"><tr><td colspan="7">Cargando…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- INVENTARIO -->
+      <section data-panel="inventario" role="tabpanel" class="oculto">
+        <div class="aviso mb-0"><p><strong>Stock total</strong> = esponjas físicas que tienen (sin contar las vendidas). Las <strong>disponibles</strong> se calculan solas restando las reservadas. Al marcar una venta, el stock total baja automáticamente.</p></div>
+        <div class="rejilla mt-2" id="lista-inventario"></div>
+      </section>
+
+      <!-- PUNTOS -->
+      <section data-panel="puntos" role="tabpanel" class="oculto">
+        <div class="rejilla rejilla--2">
+          <div class="tarjeta tarjeta--blanca">
+            <h3>Nuevo punto de encuentro</h3>
+            <form id="form-punto" class="formulario" novalidate>
+              <div class="campo">
+                <label for="punto-nombre">Nombre</label>
+                <input class="entrada" id="punto-nombre" name="nombre" maxlength="60" required placeholder="Ej. Coliseo">
+                <p class="campo__error"></p>
+              </div>
+              <div class="campo">
+                <label for="punto-descripcion">Referencia (opcional)</label>
+                <input class="entrada" id="punto-descripcion" name="descripcion" maxlength="120" placeholder="Ej. Junto a la puerta norte">
+              </div>
+              <button type="submit" class="boton boton--primario">Agregar punto</button>
+            </form>
+          </div>
+          <div class="rejilla" id="lista-puntos-admin"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
